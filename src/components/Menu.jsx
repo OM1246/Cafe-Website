@@ -5,9 +5,13 @@ const Menu = () => {
     <section id="menu" className="menu">
       <div className="container">
         <div className="section-header">
-          <h2>Our Menu</h2>
+          <h2>Order Online</h2>
           <div className="divider"></div>
-          <p>Handcrafted beverages and delicacies</p>
+          <p>Handcrafted beverages and delicacies delivered to your table</p>
+        </div>
+        <div className="order-banner">
+          <p>📞 Call us at <strong>(415) 555-0123</strong> to place your order for immediate pickup</p>
+          <p>🕒 Orders placed before 3 PM for same-day pickup</p>
         </div>
         <div className="menu-tabs">
           <button className="tab-btn active" data-category="all">All Items</button>
@@ -29,6 +33,7 @@ const Menu = () => {
                   <h3>Espresso</h3>
                   <p>Rich and bold single shot</p>
                   <span className="price">$3.50</span>
+                  <button className="btn secondary-btn add-to-cart">Add to Cart</button>
                 </div>
               </div>
             </div>
@@ -46,6 +51,7 @@ const Menu = () => {
                   <h3>Latte Art</h3>
                   <p>Steamed milk with espresso and art</p>
                   <span className="price">$5.00</span>
+                  <button className="btn secondary-btn add-to-cart">Add to Cart</button>
                 </div>
               </div>
             </div>
@@ -63,6 +69,7 @@ const Menu = () => {
                   <h3>Earl Grey</h3>
                   <p>Classic black tea with bergamot</p>
                   <span className="price">$3.00</span>
+                  <button className="btn secondary-btn add-to-cart">Add to Cart</button>
                 </div>
               </div>
             </div>
@@ -80,6 +87,7 @@ const Menu = () => {
                   <h3>Croissant</h3>
                   <p>Buttery French pastry</p>
                   <span className="price">$2.75</span>
+                  <button className="btn secondary-btn add-to-cart">Add to Cart</button>
                 </div>
               </div>
             </div>
@@ -97,10 +105,15 @@ const Menu = () => {
                   <h3>Blueberry Muffin</h3>
                   <p>Freshly baked with wild blueberries</p>
                   <span className="price">$3.25</span>
+                  <button className="btn secondary-btn add-to-cart">Add to Cart</button>
                 </div>
               </div>
             </div>
           </div>
+        </div>
+        <div className="checkout-section">
+          <button className="btn primary-btn checkout-button">Proceed to Checkout</button>
+          <p>📞 Or call us at <strong>(415) 555-0123</strong> to place your order</p>
         </div>
       </div>
     </section>

@@ -14,8 +14,8 @@ const Hero = () => {
             Experience the perfect blend of aromatic coffee and floral elegance
           </p>
           <div className="cta-buttons">
-            <a href="#menu" className="btn primary-btn">Explore Menu</a>
-            <a href="#contact" className="btn secondary-btn">Visit Us</a>
+            <a href="#menu" className="btn primary-btn">Order Now</a>
+            <a href="#menu" className="btn secondary-btn">View Full Menu</a>
           </div>
         </div>
       </div>

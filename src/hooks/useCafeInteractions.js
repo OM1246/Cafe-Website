@@ -257,6 +257,66 @@ const useCafeInteractions = () => {
   }, []);
 
   useEffect(() => {
+    // Add to cart functionality
+    const addToCartButtons = document.querySelectorAll(".add-to-cart");
+    const cartCount = document.querySelector(".cart-count");
+    const checkoutButton = document.querySelector(".checkout-button");
+
+    let count = 0;
+
+    const handleAddClick = (e) => {
+      e.preventDefault();
+      count++;
+      if (cartCount) {
+        cartCount.textContent = count;
+      }
+
+      // Show feedback
+      const button = e.target;
+      const originalText = button.textContent;
+      button.textContent = "Added!";
+      button.classList.add("added");
+
+      setTimeout(() => {
+        button.textContent = originalText;
+        button.classList.remove("added");
+      }, 1000);
+    };
+
+    const handleCheckoutClick = (e) => {
+      e.preventDefault();
+      if (count > 0) {
+        alert(
+          `Thank you for your order! ${count} items will be prepared for pickup.`
+        );
+        count = 0;
+        if (cartCount) {
+          cartCount.textContent = count;
+        }
+      } else {
+        alert("Please add items to your cart before checking out.");
+      }
+    };
+
+    addToCartButtons.forEach((button) => {
+      button.addEventListener("click", handleAddClick);
+    });
+
+    if (checkoutButton) {
+      checkoutButton.addEventListener("click", handleCheckoutClick);
+    }
+
+    return () => {
+      addToCartButtons.forEach((button) => {
+        button.removeEventListener("click", handleAddClick);
+      });
+      if (checkoutButton) {
+        checkoutButton.removeEventListener("click", handleCheckoutClick);
+      }
+    };
+  }, []);
+
+  useEffect(() => {
     // Animation on scroll
     const animateOnScroll = () => {
       const elements = document.querySelectorAll(
